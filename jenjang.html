@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCita - Jenjang Pendidikan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 glass-effect shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="#" class="flex items-center gap-2 cursor-pointer group select-none">
+                    <div class="bg-primary text-white p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl text-dark">Edu<span class="text-primary">Cita</span></span>
+                </a>
+
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="#" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Beranda</a>
+                    <a href="#" class="nav-link text-primary font-bold text-sm lg:text-base transition">Jenjang</a>
+                    <a href="#" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Program</a>
+                    <a href="#" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Tentang</a>
+                    <a href="#" class="px-5 py-2.5 bg-primary text-white text-sm lg:text-base rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 transform hover:scale-105">Daftar</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button class="p-2 text-dark hover:text-primary text-xl focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 sm:pt-24 pb-12 sm:pb-20"> <section class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <span class="text-primary font-bold uppercase tracking-wider text-xs sm:text-sm bg-blue-50 px-3 py-1 rounded-full">Kurikulum Terpadu</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-dark mt-4 mb-4">Pilih Jenjang Pendidikan</h2>
+                <p class="text-gray-500 text-sm sm:text-lg leading-relaxed">
+                    Sesuaikan materi pembelajaran dengan tingkatan sekolahmu saat ini. Kami menyediakan modul yang disesuaikan dengan kurikulum nasional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-red-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-red-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-red-100 transition">
+                        <i class="fa-solid fa-child-reaching text-5xl sm:text-5xl text-red-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-red-500 transition">Sekolah Dasar (SD)</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Pondasi kuat untuk Matematika, IPA, dan Bahasa. Metode belajar sambil bermain yang menyenangkan.</p>
+                        <span class="text-red-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-blue-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-blue-100 transition">
+                        <i class="fa-solid fa-user-graduate text-5xl sm:text-5xl text-blue-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-blue-500 transition">Sekolah Menengah (SMP)</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Pendalaman materi sains dan sosial. Persiapan dini untuk olimpiade dan ujian sekolah.</p>
+                        <span class="text-blue-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-gray-300 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-gray-100 flex items-center justify-center p-8 sm:p-6 group-hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-school text-5xl sm:text-5xl text-gray-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-gray-600 transition">SMA & UTBK</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Fokus pada nilai rapor dan persiapan intensif masuk perguruan tinggi negeri impian.</p>
+                        <span class="text-gray-600 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-amber-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-amber-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-amber-100 transition">
+                        <i class="fa-solid fa-laptop-code text-5xl sm:text-5xl text-amber-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-amber-500 transition">Mahasiswa & Pro</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Upgrade skill digital, programming, dan bahasa asing untuk persiapan karir profesional.</p>
+                        <span class="text-amber-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-slate-300 py-8 border-t border-slate-700">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2024 EduCita Indonesia.</p>
+        </div>
+    </footer>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCita - Jenjang Pendidikan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 glass-effect shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer group select-none">
+                    <div class="bg-primary text-white p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl text-dark">Edu<span class="text-primary">Cita</span></span>
+                </a>
+
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Beranda</a>
+                    <a href="jenjang.html" class="nav-link text-primary font-bold text-sm lg:text-base transition">Jenjang</a>
+                    <a href="program.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Program</a>
+                    <a href="tentang.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Tentang</a>
+                    <a href="#" class="px-5 py-2.5 bg-primary text-white text-sm lg:text-base rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 transform hover:scale-105">Daftar</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button class="p-2 text-dark hover:text-primary text-xl focus:outline-none">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 sm:pt-24 pb-12 sm:pb-20"> <section class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+                <span class="text-primary font-bold uppercase tracking-wider text-xs sm:text-sm bg-blue-50 px-3 py-1 rounded-full">Kurikulum Terpadu</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-dark mt-4 mb-4">Pilih Jenjang Pendidikan</h2>
+                <p class="text-gray-500 text-sm sm:text-lg leading-relaxed">
+                    Sesuaikan materi pembelajaran dengan tingkatan sekolahmu saat ini. Kami menyediakan modul yang disesuaikan dengan kurikulum nasional.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-red-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-red-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-red-100 transition">
+                        <i class="fa-solid fa-child-reaching text-5xl sm:text-5xl text-red-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-red-500 transition">Sekolah Dasar (SD)</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Pondasi kuat untuk Matematika, IPA, dan Bahasa. Metode belajar sambil bermain yang menyenangkan.</p>
+                        <span class="text-red-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-blue-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-blue-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-blue-100 transition">
+                        <i class="fa-solid fa-user-graduate text-5xl sm:text-5xl text-blue-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-blue-500 transition">Sekolah Menengah (SMP)</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Pendalaman materi sains dan sosial. Persiapan dini untuk olimpiade dan ujian sekolah.</p>
+                        <span class="text-blue-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-gray-300 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-gray-100 flex items-center justify-center p-8 sm:p-6 group-hover:bg-gray-200 transition">
+                        <i class="fa-solid fa-school text-5xl sm:text-5xl text-gray-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-gray-600 transition">SMA & UTBK</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Fokus pada nilai rapor dan persiapan intensif masuk perguruan tinggi negeri impian.</p>
+                        <span class="text-gray-600 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl hover:border-amber-200 transition-all duration-300 group cursor-pointer h-full">
+                    <div class="w-full sm:w-1/3 bg-amber-50 flex items-center justify-center p-8 sm:p-6 group-hover:bg-amber-100 transition">
+                        <i class="fa-solid fa-laptop-code text-5xl sm:text-5xl text-amber-500 group-hover:scale-110 group-hover:rotate-3 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 sm:w-2/3 flex flex-col justify-center">
+                        <h3 class="text-xl font-bold text-dark mb-2 group-hover:text-amber-500 transition">Mahasiswa & Pro</h3>
+                        <p class="text-gray-500 text-sm mb-4 leading-relaxed">Upgrade skill digital, programming, dan bahasa asing untuk persiapan karir profesional.</p>
+                        <span class="text-amber-500 text-sm font-semibold flex items-center gap-2 mt-auto group-hover:gap-3 transition-all">
+                            Lihat Materi <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-slate-300 py-8 border-t border-slate-700">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2024 EduCita Indonesia.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

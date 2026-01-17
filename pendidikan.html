@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCita - Platform Pendidikan Terpadu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.8)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Transisi halus saat ganti halaman */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Smooth scrolling html */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 flex flex-col min-h-screen">
+
+    <!-- Navbar (Persistent & Responsive) -->
+    <nav class="fixed w-full z-50 glass-effect shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer group select-none" onclick="navigate('home')">
+                    <div class="bg-primary text-white p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl text-dark">Edu<span class="text-primary">Cita</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="index.html" onclick="navigate('home')" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition" data-target="home">Beranda</a>
+                    <a href="jenjang.html" onclick="navigate('jenjang')" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition" data-target="jenjang">Jenjang</a>
+                    <a href="pendidikan.html" onclick="navigate('programs')" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition" data-target="programs">Program</a>
+                    <a href="tentang.html" onclick="navigate('about')" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition" data-target="about">Tentang</a>
+                    <a href="#contact" onclick="navigate('contact')" class="px-5 py-2.5 bg-primary text-white text-sm lg:text-base rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 transform hover:scale-105">Daftar</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-dark hover:text-primary text-xl focus:outline-none transition-transform active:scale-95">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Full Width Dropdown) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl transition-all duration-300 origin-top">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" onclick="navigate('home')" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Beranda</a>
+                <a href="jenjang.html" onclick="navigate('jenjang')" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Jenjang</a>
+                <a href="pendidikan.html" onclick="navigate('programs')" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Program</a>
+                <a href="program.html" onclick="navigate('about')" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Tentang</a>
+                <a href="#contact" onclick="navigate('contact')" class="block px-4 py-3 font-bold text-white bg-primary hover:bg-blue-700 rounded-lg text-center mt-4 shadow-md transition">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-16 sm:pt-20"> <!-- Padding menyesuaikan tinggi navbar -->
+        
+        <!-- PAGE: HOME -->
+        <div id="view-home" class="page-view fade-in">
+            <!-- Hero -->
+            <section class="hero-bg min-h-[calc(100vh-64px)] sm:min-h-[600px] flex items-center relative py-12 sm:py-0">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+                    <div class="sm:w-3/4 lg:w-1/2 text-white mx-auto sm:mx-0">
+                        <div class="inline-block px-3 py-1 sm:px-4 sm:py-1.5 bg-secondary/90 text-white rounded-full text-xs sm:text-sm font-semibold mb-4 sm:mb-6 animate-pulse">
+                            🚀 Terlengkap: SD • SMP • SMA • Kuliah
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6 drop-shadow-lg">
+                            Pendidikan Berkualitas Tanpa Batas
+                        </h1>
+                        <p class="text-base sm:text-xl text-slate-100 mb-8 leading-relaxed max-w-xl mx-auto sm:mx-0 drop-shadow-md">
+                            Satu platform untuk semua jenjang. Dari dasar hingga mahir, kami siap membimbing masa depan Anda.
+                        </p>
+                        <!-- Tombol Responsif: Stack vertikal di HP, Baris di Desktop -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center sm:justify-start">
+                            <button onclick="navigate('jenjang')" class="w-full sm:w-auto px-8 py-4 bg-primary text-white rounded-full font-bold hover:bg-blue-700 transition shadow-lg hover:shadow-xl active:scale-95">
+                                Mulai Belajar
+                            </button>
+                            <button onclick="navigate('about')" class="w-full sm:w-auto px-8 py-4 bg-white/10 backdrop-blur-sm border border-white/30 text-white rounded-full font-bold hover:bg-white hover:text-primary transition active:scale-95">
+                                Pelajari Kami
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Quick Stats -->
+            <section class="bg-primary py-12 text-white">
+                <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="p-2"><div class="text-3xl sm:text-4xl font-bold mb-2">10k+</div><div class="text-sm sm:text-base text-white/80">Siswa Aktif</div></div>
+                    <div class="p-2"><div class="text-3xl sm:text-4xl font-bold mb-2">500+</div><div class="text-sm sm:text-base text-white/80">Modul Belajar</div></div>
+                    <div class="p-2"><div class="text-3xl sm:text-4xl font-bold mb-2">100+</div><div class="text-sm sm:text-base text-white/80">Mentor Ahli</div></div>
+                    <div class="p-2"><div class="text-3xl sm:text-4xl font-bold mb-2">4.9</div><div class="text-sm sm:text-base text-white/80">Rating Kepuasan</div></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: JENJANG -->
+        <div id="view-jenjang" class="page-view hidden fade-in">
+            <section class="py-12 sm:py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-12">
+                        <span class="text-primary font-bold uppercase tracking-wider text-xs sm:text-sm">Kurikulum Terpadu</span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-dark mt-2 mb-4">Pilih Jenjang Pendidikan</h2>
+                        <p class="text-gray-500 text-base sm:text-lg">Sesuaikan materi pembelajaran dengan tingkatan sekolahmu saat ini.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-5xl mx-auto">
+                        <!-- Card Item: Menggunakan flex untuk layout responsif -->
+                        <div class="flex flex-col sm:flex-row bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl hover:border-blue-200 transition group cursor-pointer" onclick="navigate('programs')">
+                            <div class="w-full sm:w-1/3 bg-red-100 flex items-center justify-center p-8 sm:p-6">
+                                <i class="fa-solid fa-child-reaching text-5xl sm:text-6xl text-red-500 group-hover:scale-110 transition duration-300"></i>
+                            </div>
+                            <div class="p-6 sm:w-2/3">
+                                <h3 class="text-xl font-bold text-dark mb-2">Sekolah Dasar (SD)</h3>
+                                <p class="text-gray-500 text-sm mb-4">Pondasi kuat untuk Matematika, IPA, dan Bahasa. Metode belajar sambil bermain.</p>
+                                <span class="text-primary text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Materi <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- SMP -->
+                        <div class="flex flex-col sm:flex-row bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl hover:border-blue-200 transition group cursor-pointer" onclick="navigate('programs')">
+                            <div class="w-full sm:w-1/3 bg-blue-100 flex items-center justify-center p-8 sm:p-6">
+                                <i class="fa-solid fa-user-graduate text-5xl sm:text-6xl text-blue-500 group-hover:scale-110 transition duration-300"></i>
+                            </div>
+                            <div class="p-6 sm:w-2/3">
+                                <h3 class="text-xl font-bold text-dark mb-2">SMP</h3>
+                                <p class="text-gray-500 text-sm mb-4">Pendalaman materi sains dan sosial. Persiapan dini untuk olimpiade.</p>
+                                <span class="text-primary text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Materi <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- SMA -->
+                        <div class="flex flex-col sm:flex-row bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl hover:border-blue-200 transition group cursor-pointer" onclick="navigate('programs')">
+                            <div class="w-full sm:w-1/3 bg-gray-200 flex items-center justify-center p-8 sm:p-6">
+                                <i class="fa-solid fa-school text-5xl sm:text-6xl text-gray-500 group-hover:scale-110 transition duration-300"></i>
+                            </div>
+                            <div class="p-6 sm:w-2/3">
+                                <h3 class="text-xl font-bold text-dark mb-2">SMA & UTBK</h3>
+                                <p class="text-gray-500 text-sm mb-4">Fokus pada nilai rapor dan persiapan masuk perguruan tinggi negeri.</p>
+                                <span class="text-primary text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Materi <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- KULIAH -->
+                        <div class="flex flex-col sm:flex-row bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl hover:border-blue-200 transition group cursor-pointer" onclick="navigate('programs')">
+                            <div class="w-full sm:w-1/3 bg-amber-100 flex items-center justify-center p-8 sm:p-6">
+                                <i class="fa-solid fa-laptop-code text-5xl sm:text-6xl text-amber-500 group-hover:scale-110 transition duration-300"></i>
+                            </div>
+                            <div class="p-6 sm:w-2/3">
+                                <h3 class="text-xl font-bold text-dark mb-2">Mahasiswa & Pro</h3>
+                                <p class="text-gray-500 text-sm mb-4">Upgrade skill digital dan persiapan karir profesional.</p>
+                                <span class="text-primary text-sm font-semibold flex items-center gap-2 group-hover:gap-3 transition-all">Lihat Materi <i class="fa-solid fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: PROGRAMS -->
+        <div id="view-programs" class="page-view hidden fade-in">
+            <section class="py-12 sm:py-20 bg-slate-50">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+                        <h2 class="text-2xl sm:text-4xl font-bold text-dark mb-4">Katalog Program</h2>
+                        <p class="text-gray-500 text-base sm:text-lg">Pilih paket belajar yang paling sesuai dengan targetmu.</p>
+                    </div>
+
+                    <!-- Filter Buttons (Functional) -->
+                    <div class="flex overflow-x-auto pb-4 sm:pb-0 sm:flex-wrap justify-start sm:justify-center gap-3 mb-8 sm:mb-12 px-1">
+                        <button onclick="filterSelection('all', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-lg hover:shadow-md transition active-filter">Semua</button>
+                        <button onclick="filterSelection('teknologi', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition">Teknologi</button>
+                        <button onclick="filterSelection('bahasa', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition">Bahasa</button>
+                        <button onclick="filterSelection('akademik', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition">Akademik</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                        <!-- Card 1: Akademik (SD) -->
+                        <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full" data-category="akademik">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 text-xs font-bold text-white bg-red-500 px-2 py-1 rounded shadow-sm">SD</span>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <h3 class="text-lg font-bold text-dark mb-2">Bimbingan Belajar SD Lengkap</h3>
+                                <p class="text-gray-500 text-sm mb-4 flex-grow">Matematika, IPA, IPS, Bahasa Indonesia & Inggris.</p>
+                                <div class="flex justify-between items-center border-t pt-4 mt-auto">
+                                    <span class="font-bold text-dark">Rp 150rb<small class="text-gray-400 font-normal">/bln</small></span>
+                                    <button onclick="navigate('contact')" class="text-primary hover:text-blue-700 font-medium text-sm">Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Akademik (SMA) -->
+                        <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full" data-category="akademik">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 text-xs font-bold text-white bg-gray-700 px-2 py-1 rounded shadow-sm">SMA</span>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <h3 class="text-lg font-bold text-dark mb-2">Paket Intensif UTBK SNBT</h3>
+                                <p class="text-gray-500 text-sm mb-4 flex-grow">Siap hadapi seleksi masuk PTN dengan ribuan bank soal.</p>
+                                <div class="flex justify-between items-center border-t pt-4 mt-auto">
+                                    <span class="font-bold text-dark">Rp 450rb<small class="text-gray-400 font-normal">/paket</small></span>
+                                    <button onclick="navigate('contact')" class="text-primary hover:text-blue-700 font-medium text-sm">Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Teknologi -->
+                        <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full" data-category="teknologi">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 text-xs font-bold text-white bg-amber-500 px-2 py-1 rounded shadow-sm">KARIR</span>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <h3 class="text-lg font-bold text-dark mb-2">Data Science Bootcamp</h3>
+                                <p class="text-gray-500 text-sm mb-4 flex-grow">Python, SQL, & Machine Learning untuk pemula.</p>
+                                <div class="flex justify-between items-center border-t pt-4 mt-auto">
+                                    <span class="font-bold text-dark">Rp 750rb<small class="text-gray-400 font-normal">/bln</small></span>
+                                    <button onclick="navigate('contact')" class="text-primary hover:text-blue-700 font-medium text-sm">Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Card 4: Bahasa (Baru) -->
+                         <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full" data-category="bahasa">
+                            <div class="relative h-48 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                                <span class="absolute top-4 left-4 text-xs font-bold text-white bg-blue-500 px-2 py-1 rounded shadow-sm">BAHASA</span>
+                            </div>
+                            <div class="p-6 flex flex-col flex-grow">
+                                <h3 class="text-lg font-bold text-dark mb-2">English Conversation Club</h3>
+                                <p class="text-gray-500 text-sm mb-4 flex-grow">Lancar bicara Inggris dalam 3 bulan dengan Native Speaker.</p>
+                                <div class="flex justify-between items-center border-t pt-4 mt-auto">
+                                    <span class="font-bold text-dark">Rp 300rb<small class="text-gray-400 font-normal">/bln</small></span>
+                                    <button onclick="navigate('contact')" class="text-primary hover:text-blue-700 font-medium text-sm">Detail</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ABOUT -->
+        <div id="view-about" class="page-view hidden fade-in">
+            <section class="py-12 sm:py-20 bg-white">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-12 mb-16 sm:mb-20">
+                        <div class="md:w-1/2 w-full">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team" class="rounded-3xl shadow-2xl w-full h-auto">
+                        </div>
+                        <div class="md:w-1/2 w-full">
+                            <h2 class="text-2xl sm:text-3xl font-bold text-dark mb-4 sm:mb-6">Tentang EduCita</h2>
+                            <p class="text-gray-500 leading-relaxed mb-6 text-sm sm:text-base">
+                                Didirikan pada tahun 2020, EduCita memiliki misi untuk mendemokratisasi pendidikan berkualitas di Indonesia. Kami percaya bahwa setiap anak berhak mendapatkan akses ke mentor terbaik, terlepas dari lokasi tempat tinggal mereka.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="bg-blue-50 p-4 rounded-xl">
+                                    <h4 class="font-bold text-lg text-primary mb-1">Visi</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600">Mencetak generasi emas Indonesia 2045.</p>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-xl">
+                                    <h4 class="font-bold text-lg text-primary mb-1">Misi</h4>
+                                    <p class="text-xs sm:text-sm text-gray-600">Pendidikan terjangkau, teknologi mutakhir, & mentor berkualitas.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonials -->
+                    <h3 class="text-2xl font-bold text-center text-dark mb-8 sm:mb-12">Apa Kata Mereka?</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                        <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="flex text-secondary mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 mb-4 italic text-sm">"Berkat EduCita, nilai matematika anak saya naik drastis. Tutornya sabar banget!"</p>
+                            <p class="font-bold text-dark text-sm">- Ibu Ani, Orang Tua Siswa SD</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="flex text-secondary mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 mb-4 italic text-sm">"Materi UTBK-nya daging semua. Lolos UI jalur SNBT tahun ini. Thanks EduCita!"</p>
+                            <p class="font-bold text-dark text-sm">- Rizky, Mahasiswa UI</p>
+                        </div>
+                        <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
+                            <div class="flex text-secondary mb-4 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 mb-4 italic text-sm">"Kursus Data Science di sini sangat terstruktur. Langsung bisa bikin portofolio."</p>
+                            <p class="font-bold text-dark text-sm">- Sarah, Karyawan Swasta</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: CONTACT -->
+        <div id="view-contact" class="page-view hidden fade-in">
+            <section class="py-12 sm:py-20 bg-slate-50 min-h-full">
+                <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-4xl mx-auto bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                        <!-- Contact Info (Top on Mobile, Left on Desktop) -->
+                        <div class="bg-primary p-8 sm:p-10 text-white md:w-2/5 flex flex-col justify-between">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">Hubungi Kami</h2>
+                                <p class="text-blue-100 mb-6 sm:mb-8 text-sm sm:text-base">Punya pertanyaan seputar program atau biaya? Tim kami siap membantu 24/7.</p>
+                                <div class="space-y-4 text-sm sm:text-base">
+                                    <div class="flex items-center gap-4">
+                                        <i class="fa-solid fa-phone text-lg"></i>
+                                        <span>+62 812 3456 7890</span>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <i class="fa-solid fa-envelope text-lg"></i>
+                                        <span>halo@educita.id</span>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <i class="fa-solid fa-location-dot text-lg"></i>
+                                        <span>Jakarta Selatan, Indonesia</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-8 sm:mt-12">
+                                <p class="text-sm text-blue-200">Ikuti kami:</p>
+                                <div class="flex gap-4 mt-2">
+                                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-twitter text-xl"></i></a>
+                                    <a href="#" class="hover:text-white transition"><i class="fa-brands fa-youtube text-xl"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form (Bottom on Mobile, Right on Desktop) -->
+                        <div class="p-6 sm:p-10 md:w-3/5">
+                            <form onsubmit="event.preventDefault(); alert('Pesan terkirim! Tim kami akan menghubungi Anda via WhatsApp.');">
+                                <div class="mb-4 sm:mb-6">
+                                    <label class="block text-sm font-bold text-dark mb-2">Nama Lengkap</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50 text-sm" placeholder="Nama Anda">
+                                </div>
+                                <div class="mb-4 sm:mb-6">
+                                    <label class="block text-sm font-bold text-dark mb-2">WhatsApp / Email</label>
+                                    <input type="text" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50 text-sm" placeholder="0812...">
+                                </div>
+                                <div class="mb-4 sm:mb-6">
+                                    <label class="block text-sm font-bold text-dark mb-2">Topik</label>
+                                    <select class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50 text-sm">
+                                        <option>Informasi Pendaftaran</option>
+                                        <option>Konsultasi Jurusan</option>
+                                        <option>Keluhan / Teknis</option>
+                                        <option>Kerjasama</option>
+                                    </select>
+                                </div>
+                                <div class="mb-4 sm:mb-6">
+                                    <label class="block text-sm font-bold text-dark mb-2">Pesan</label>
+                                    <textarea class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition bg-slate-50 text-sm" rows="3" placeholder="Tulis pesanmu..."></textarea>
+                                </div>
+                                <button class="w-full py-3 bg-dark text-white rounded-lg font-bold hover:bg-slate-700 transition shadow-lg text-sm sm:text-base">Kirim Pesan</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer (Persistent) -->
+    <footer class="bg-dark text-slate-300 py-6 sm:py-8 border-t border-slate-700 mt-auto">
+        <div class="container mx-auto px-4 text-center sm:flex sm:justify-between sm:items-center">
+            <p class="text-xs sm:text-sm">&copy; 2024 EduCita Indonesia.</p>
+            <div class="flex justify-center gap-6 mt-4 sm:mt-0 text-xs sm:text-sm">
+                <a href="#" class="hover:text-primary transition">Privacy</a>
+                <a href="#" class="hover:text-primary transition">Terms</a>
+                <a href="#" class="hover:text-primary transition">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Routing/Page Switching and Filters -->
+    <script>
+        // Fungsi Filter Program
+        function filterSelection(category, btnElement) {
+            const cards = document.querySelectorAll('.program-card');
+            
+            // 1. Filter Kartu
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                    // Tambahkan animasi fade-in
+                    card.classList.remove('fade-in'); 
+                    void card.offsetWidth; // Trigger reflow
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // 2. Update Tombol Aktif
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => {
+                // Reset style ke tidak aktif (putih/abu)
+                btn.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            });
+
+            // Set style ke aktif (biru) untuk tombol yang diklik
+            btnElement.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            btnElement.classList.add('bg-primary', 'text-white', 'shadow-lg');
+        }
+
+        // Fungsi Navigasi
+        function navigate(pageId) {
+            // 1. Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page-view');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // 2. Tampilkan halaman yang dipilih
+            const targetPage = document.getElementById(`view-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            } else {
+                // Default ke home jika halaman tidak ditemukan
+                document.getElementById('view-home').classList.remove('hidden');
+            }
+
+            // 3. Update warna menu aktif
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.dataset.target === pageId) {
+                    link.classList.add('text-primary');
+                    link.classList.remove('text-dark');
+                } else {
+                    link.classList.remove('text-primary');
+                    link.classList.add('text-dark');
+                }
+            });
+
+            // 4. Scroll ke atas
+            window.scrollTo(0, 0);
+
+            // 5. Tutup menu mobile jika terbuka
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // Event Listener untuk Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Inisialisasi halaman pertama kali load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cek hash di URL (misal: #contact)
+            const hash = window.location.hash.substring(1); 
+            if (hash) {
+                navigate(hash);
+            } else {
+                navigate('home'); // Default
+            }
+        });
+    </script>
+</body>
+</html>

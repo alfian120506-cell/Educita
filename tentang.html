@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCita - Tentang Kami</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-white flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 glass-effect shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer group select-none">
+                    <div class="bg-primary text-white p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl text-dark">Edu<span class="text-primary">Cita</span></span>
+                </a>
+
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Beranda</a>
+                    <a href="jenjang.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Jenjang</a>
+                    <a href="program.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Program</a>
+                    <a href="tentang.html" class="nav-link text-primary font-bold text-sm lg:text-base transition">Tentang</a>
+                    <a href="#" class="px-5 py-2.5 bg-primary text-white text-sm lg:text-base rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 transform hover:scale-105">Daftar</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-dark hover:text-primary text-xl focus:outline-none transition-transform active:scale-95">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Beranda</a>
+                <a href="jenjang.html" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Jenjang</a>
+                <a href="program.html" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Program</a>
+                <a href="tentang.html" class="block px-4 py-3 font-bold text-primary bg-blue-50 rounded-lg transition">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 sm:pt-24 pb-12 sm:pb-20">
+        <section class="container mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-12 mb-16 sm:mb-24">
+                
+                <div class="w-full md:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-20 h-20 bg-blue-100 rounded-full blur-2xl opacity-50"></div>
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Team EduCita" class="relative rounded-3xl shadow-2xl w-full h-auto object-cover transform hover:scale-[1.01] transition duration-500">
+                    </div>
+                </div>
+
+                <div class="w-full md:w-1/2">
+                    <span class="text-primary font-bold uppercase tracking-wider text-xs sm:text-sm bg-blue-50 px-3 py-1 rounded-full">Siapa Kami?</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-dark mt-4 mb-4 sm:mb-6 leading-tight">Mendemokratisasi Pendidikan di Indonesia</h2>
+                    <p class="text-gray-500 leading-relaxed mb-6 text-sm sm:text-base text-justify sm:text-left">
+                        Didirikan pada tahun 2020, EduCita hadir dengan misi sederhana namun ambisius: memastikan setiap anak di pelosok negeri mendapatkan akses ke mentor terbaik. Kami percaya pendidikan berkualitas tidak boleh dibatasi oleh jarak maupun biaya.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-blue-200 transition">
+                            <div class="bg-blue-100 w-10 h-10 rounded-lg flex items-center justify-center mb-3 text-primary">
+                                <i class="fa-solid fa-eye"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-dark mb-1">Visi</h4>
+                            <p class="text-xs sm:text-sm text-gray-500">Mencetak generasi emas Indonesia 2045 yang berdaya saing global.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 hover:border-blue-200 transition">
+                            <div class="bg-blue-100 w-10 h-10 rounded-lg flex items-center justify-center mb-3 text-primary">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <h4 class="font-bold text-lg text-dark mb-1">Misi</h4>
+                            <p class="text-xs sm:text-sm text-gray-500">Teknologi mutakhir, biaya terjangkau, & kurikulum adaptif.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-16 sm:pt-20">
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-dark mb-4">Apa Kata Mereka?</h3>
+                    <p class="text-gray-500 text-sm sm:text-base">Kepercayaan siswa dan orang tua adalah bukti nyata kualitas kami.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    
+                    <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition duration-300">
+                        <div class="flex text-secondary mb-4 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic text-sm leading-relaxed">"Berkat EduCita, nilai matematika anak saya naik drastis. Tutornya sabar banget dan cara jelaskannya mudah dimengerti anak SD."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 font-bold">A</div>
+                            <div>
+                                <p class="font-bold text-dark text-sm">Ibu Ani</p>
+                                <p class="text-xs text-gray-500">Orang Tua Siswa SD</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition duration-300">
+                        <div class="flex text-secondary mb-4 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic text-sm leading-relaxed">"Materi UTBK-nya daging semua. Tryout-nya mirip banget sama aslinya. Alhamdulillah lolos UI jalur SNBT tahun ini!"</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 font-bold">R</div>
+                            <div>
+                                <p class="font-bold text-dark text-sm">Rizky</p>
+                                <p class="text-xs text-gray-500">Mahasiswa UI</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition duration-300">
+                        <div class="flex text-secondary mb-4 text-xs sm:text-sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-600 mb-6 italic text-sm leading-relaxed">"Kursus Data Science di sini sangat terstruktur. Mentornya praktisi asli, jadi wawasannya luas. Langsung bisa bikin portofolio."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center text-gray-400 font-bold">S</div>
+                            <div>
+                                <p class="font-bold text-dark text-sm">Sarah</p>
+                                <p class="text-xs text-gray-500">Karyawan Swasta</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-slate-300 py-8 border-t border-slate-700">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2024 EduCita Indonesia.</p>
+        </div>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCita - Katalog Program</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        /* Sembunyikan scrollbar default tapi tetap bisa scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-600 bg-slate-50 flex flex-col min-h-screen">
+
+    <nav class="fixed w-full z-50 glass-effect shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer group select-none">
+                    <div class="bg-primary text-white p-1.5 sm:p-2 rounded-lg group-hover:bg-blue-700 transition">
+                        <i class="fa-solid fa-graduation-cap text-lg sm:text-xl"></i>
+                    </div>
+                    <span class="font-bold text-xl sm:text-2xl text-dark">Edu<span class="text-primary">Cita</span></span>
+                </a>
+
+                <div class="hidden md:flex space-x-6 lg:space-x-8 items-center">
+                    <a href="index.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Beranda</a>
+                    <a href="jenjang.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Jenjang</a>
+                    <a href="program.html" class="nav-link text-primary font-bold text-sm lg:text-base transition">Program</a>
+                    <a href="tentang.html" class="nav-link text-sm lg:text-base text-dark hover:text-primary font-medium transition">Tentang</a>
+                    <a href="#" class="px-5 py-2.5 bg-primary text-white text-sm lg:text-base rounded-full font-medium hover:bg-blue-700 transition shadow-lg shadow-blue-500/30 transform hover:scale-105">Daftar</a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-dark hover:text-primary text-xl focus:outline-none transition-transform active:scale-95">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl transition-all duration-300">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Beranda</a>
+                <a href="jenjang.html" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Jenjang</a>
+                <a href="program.html" class="block px-4 py-3 font-bold text-primary bg-blue-50 rounded-lg transition">Program</a>
+                <a href="#" class="block px-4 py-3 font-medium text-dark hover:bg-blue-50 hover:text-primary rounded-lg transition">Tentang</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-20 sm:pt-24 pb-12 sm:pb-20">
+        
+        <section class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+                <h2 class="text-2xl sm:text-4xl font-bold text-dark mb-4">Katalog Program</h2>
+                <p class="text-gray-500 text-base sm:text-lg">Pilih paket belajar yang paling sesuai dengan target dan kebutuhanmu.</p>
+            </div>
+
+            <div class="flex overflow-x-auto no-scrollbar pb-4 sm:pb-0 sm:flex-wrap justify-start sm:justify-center gap-3 mb-8 sm:mb-12 px-1">
+                <button onclick="filterSelection('all', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-primary text-white rounded-full text-sm font-medium shadow-lg hover:shadow-md transition cursor-pointer active-filter">Semua</button>
+                <button onclick="filterSelection('teknologi', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition cursor-pointer">Teknologi</button>
+                <button onclick="filterSelection('bahasa', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition cursor-pointer">Bahasa</button>
+                <button onclick="filterSelection('akademik', this)" class="filter-btn flex-shrink-0 px-6 py-2 bg-white text-gray-600 hover:bg-gray-100 rounded-full text-sm font-medium border border-gray-200 transition cursor-pointer">Akademik</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                
+                <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full border border-slate-100" data-category="akademik">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 text-xs font-bold text-white bg-red-500 px-2.5 py-1 rounded shadow-sm z-10">SD</span>
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition"></div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-dark mb-2 group-hover:text-primary transition">Bimbingan SD Lengkap</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow line-clamp-3">Matematika, IPA, IPS, Bahasa Indonesia & Inggris dengan metode interaktif.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-auto">
+                            <span class="font-bold text-dark">Rp 150rb<small class="text-gray-400 font-normal">/bln</small></span>
+                            <button class="text-primary hover:text-blue-700 font-medium text-sm flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full border border-slate-100" data-category="akademik">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 text-xs font-bold text-white bg-gray-700 px-2.5 py-1 rounded shadow-sm z-10">SMA</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-dark mb-2 group-hover:text-primary transition">Intensif UTBK SNBT</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow line-clamp-3">Siap hadapi seleksi masuk PTN dengan ribuan bank soal dan TryOut rutin.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-auto">
+                            <span class="font-bold text-dark">Rp 450rb<small class="text-gray-400 font-normal">/paket</small></span>
+                            <button class="text-primary hover:text-blue-700 font-medium text-sm flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full border border-slate-100" data-category="teknologi">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 text-xs font-bold text-white bg-amber-500 px-2.5 py-1 rounded shadow-sm z-10">KARIR</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-dark mb-2 group-hover:text-primary transition">Data Science Bootcamp</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow line-clamp-3">Belajar Python, SQL, & Machine Learning dari nol sampai siap kerja.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-auto">
+                            <span class="font-bold text-dark">Rp 750rb<small class="text-gray-400 font-normal">/bln</small></span>
+                            <button class="text-primary hover:text-blue-700 font-medium text-sm flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="program-card bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition duration-300 group flex flex-col h-full border border-slate-100" data-category="bahasa">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-4 left-4 text-xs font-bold text-white bg-blue-500 px-2.5 py-1 rounded shadow-sm z-10">BAHASA</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-bold text-dark mb-2 group-hover:text-primary transition">English Conversation</h3>
+                        <p class="text-gray-500 text-sm mb-4 flex-grow line-clamp-3">Lancar bicara Inggris dalam 3 bulan dengan Native Speaker berpengalaman.</p>
+                        <div class="flex justify-between items-center border-t border-slate-100 pt-4 mt-auto">
+                            <span class="font-bold text-dark">Rp 300rb<small class="text-gray-400 font-normal">/bln</small></span>
+                            <button class="text-primary hover:text-blue-700 font-medium text-sm flex items-center gap-1">Detail <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-slate-300 py-8 border-t border-slate-700">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2024 EduCita Indonesia.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Filter Function
+        function filterSelection(category, btnElement) {
+            const cards = document.querySelectorAll('.program-card');
+            
+            // 1. Filter Logic
+            cards.forEach(card => {
+                // Reset animasi
+                card.classList.remove('fade-in');
+                void card.offsetWidth; // Trigger Reflow
+
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                    card.classList.add('fade-in');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // 2. Button Styling
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            });
+
+            btnElement.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+            btnElement.classList.add('bg-primary', 'text-white', 'shadow-lg');
+        }
+    </script>
+
+</body>
+</html>
